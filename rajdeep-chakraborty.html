@@ -645,6 +645,11 @@
         display: flex;
         margin: 0 auto;
       }
+      .form-status {
+        margin-top: 1rem;
+        color: var(--green);
+        text-align: center;
+      }
 
       /* ---- Footer ---- */
       footer {
@@ -960,8 +965,8 @@
       <div class="timeline">
         <div class="timeline-item">
           <h4>Senior Backend Engineer</h4>
-          <p class="timeline-company">ScaleFlow (Series C SaaS)</p>
-          <p class="timeline-date">2023 — Present</p>
+          <p class="timeline-company">Tata Consultancy Services</p>
+          <p class="timeline-date">2024 — Present</p>
           <p>
             Architected event-driven platform backbone serving 2M+ daily active
             users. Reduced p99 latency by 60% through intelligent caching and
@@ -970,9 +975,9 @@
           </p>
         </div>
         <div class="timeline-item">
-          <h4>Backend Engineer</h4>
-          <p class="timeline-company">DataPulse Analytics</p>
-          <p class="timeline-date">2021 — 2023</p>
+          <h4>Junior Backend Engineer</h4>
+          <p class="timeline-company">Tata Consultancy Services</p>
+          <p class="timeline-date">2022 — 2024</p>
           <p>
             Built real-time data ingestion pipeline processing 500GB/day.
             Migrated monolith to 12 microservices with zero downtime.
@@ -980,9 +985,9 @@
           </p>
         </div>
         <div class="timeline-item">
-          <h4>Junior Backend Developer</h4>
-          <p class="timeline-company">FinStack Technologies</p>
-          <p class="timeline-date">2020 — 2021</p>
+          <h4>Web Development Internship</h4>
+          <p class="timeline-company">Cognizant</p>
+          <p class="timeline-date">2021 — 2022</p>
           <p>
             Developed REST APIs for a fintech platform handling payment
             processing. Built CI/CD pipelines reducing deployment time from
@@ -1005,7 +1010,7 @@
           href="mailto:rajdeepchakraborty.asansol@gmail.com"
           class="contact-link"
         >
-          <span>✉️</span> rajdeepchakraborty.asansol@gmail.com
+          <span>✉︎</span> rajdeepchakraborty.asansol@gmail.com
         </a>
         <a
           href="https://github.com/nemesisrc"
@@ -1023,7 +1028,11 @@
         </a>
       </div>
 
-      <form class="contact-form">
+      <form
+        class="contact-form"
+        action="https://formspree.io/f/myeydorz"
+        method="POST"
+      >
         <div class="form-group">
           <label for="name">Name</label>
           <input type="text" id="name" name="name" placeholder="Your name" />
@@ -1042,10 +1051,11 @@
           <textarea
             id="message"
             name="message"
-            placeholder="Tell me about your project"
+            placeholder="Write your message here..."
           ></textarea>
         </div>
         <button type="submit" class="btn btn-primary">Send Message</button>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
       </form>
     </section>
 
@@ -1100,6 +1110,36 @@
           el.style.opacity = "0";
           observer.observe(el);
         });
+
+      // Submit through Formspree without leaving the portfolio page.
+      const contactForm = document.querySelector(".contact-form");
+      const formStatus = document.getElementById("formStatus");
+      contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        formStatus.textContent = "Sending...";
+
+        try {
+          const response = await fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: { Accept: "application/json" },
+          });
+
+          if (!response.ok) {
+            throw new Error("Form submission failed");
+          }
+
+          contactForm.reset();
+          formStatus.textContent = "Thanks! Your message has been sent.";
+        } catch (error) {
+          formStatus.textContent =
+            "Something went wrong. Please try again or email me directly.";
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
     </script>
   </body>
 </html>
